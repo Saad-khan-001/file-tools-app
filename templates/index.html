@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Tools — Free PDF, Photo, Video Tools</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f2f4f8; color: #222; }
+  header { background: #1a73e8; color: #fff; padding: 22px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 4px 0; font-size: 15px; }
+  .privacy { background: #e8f5e9; color: #1b5e20; padding: 10px 16px; text-align: center; font-size: 14px; }
+  main { max-width: 900px; margin: 0 auto; padding: 12px 12px 40px; }
+  h2 { color: #1a73e8; border-bottom: 2px solid #1a73e8; padding-bottom: 4px; margin: 28px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .card h3 { margin: 0 0 4px; font-size: 17px; }
+  .card p { margin: 0 0 10px; font-size: 13px; color: #555; }
+  label { display: block; font-size: 13px; margin: 8px 0 3px; font-weight: bold; }
+  input[type=file], input[type=text], input[type=password], input[type=number],
+  select, textarea { width: 100%; padding: 9px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; }
+  textarea { min-height: 90px; resize: vertical; }
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+  button { width: 100%; margin-top: 12px; padding: 12px; font-size: 16px; font-weight: bold;
+           background: #1a73e8; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  button:disabled { background: #9bb8e8; cursor: wait; }
+  .result { margin-top: 10px; font-size: 14px; }
+  .result a { display: inline-block; background: #188038; color: #fff; text-decoration: none;
+              padding: 10px 14px; border-radius: 8px; font-weight: bold; margin-top: 6px; }
+  .error { color: #b3261e; font-weight: bold; }
+  .ok { color: #188038; }
+  footer { text-align: center; color: #777; font-size: 13px; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📁 File Tools</h1>
+  <p>Free tools for PDF, photos, documents, video and QR codes.</p>
+  <p>No sign-up. No payment. No limits.</p>
+</header>
+<div class="privacy">🔒 Private: your files stay on this computer only and are deleted after 30 minutes.</div>
+<main>
+
+<h2>📄 PDF Tools</h2>
+<div class="grid">
+
+<div class="card"><h3>Merge PDF</h3><p>Join 2 or more PDFs into one file.</p>
+<form data-endpoint="/api/pdf-merge" data-out="merged.pdf">
+  <label>Choose PDF files (2 or more)</label>
+  <input type="file" name="files" accept=".pdf" multiple required>
+  <button type="submit">Merge PDFs</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Split PDF</h3><p>Cut a PDF into pages or page ranges.</p>
+<form data-endpoint="/api/pdf-split" data-out="split-pdfs.zip">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>How to split</label>
+  <select name="mode"><option value="ranges">Pages I choose</option><option value="each">Every page separate</option></select>
+  <label>Pages (example: 1-3, 5)</label>
+  <input type="text" name="ranges" placeholder="1-3, 5">
+  <button type="submit">Split PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Compress PDF</h3><p>Make a big PDF smaller.</p>
+<form data-endpoint="/api/pdf-compress" data-out="compressed.pdf">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>Quality</label>
+  <select name="quality"><option value="high">High (less small)</option><option value="medium" selected>Medium</option><option value="low">Low (smallest)</option></select>
+  <button type="submit">Compress PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Rotate PDF</h3><p>Turn PDF pages 90, 180 or 270 degrees.</p>
+<form data-endpoint="/api/pdf-rotate" data-out="rotated.pdf">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <div class="row"><div><label>Turn</label>
+  <select name="degrees"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+  <div><label>Pages (all or 1-3)</label><input type="text" name="pages" value="all"></div></div>
+  <button type="submit">Rotate PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Photos to PDF</h3><p>Change JPG / PNG photos into one PDF.</p>
+<form data-endpoint="/api/images-to-pdf" data-out="photos.pdf">
+  <label>Choose photos (1 or more)</label>
+  <input type="file" name="files" accept="image/*" multiple required>
+  <button type="submit">Make PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>PDF to Photos</h3><p>Change each PDF page into a PNG photo.</p>
+<form data-endpoint="/api/pdf-to-images" data-out="pdf-pages.zip">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>Photo quality (DPI)</label>
+  <select name="dpi"><option value="100">100 (small)</option><option value="150" selected>150 (good)</option><option value="200">200 (best)</option></select>
+  <button type="submit">Make Photos</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>PDF to Text</h3><p>Get all the text out of a PDF.</p>
+<form data-endpoint="/api/pdf-text" data-out="pdf-text.txt">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <button type="submit">Get Text</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>PDF to Word</h3><p>Change a PDF into a Word file (.docx).</p>
+<form data-endpoint="/api/pdf-to-word" data-out="document.docx">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <button type="submit">Make Word File</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Protect PDF</h3><p>Add a password to a PDF.</p>
+<form data-endpoint="/api/pdf-protect" data-out="protected.pdf">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>Password</label>
+  <input type="password" name="password" required>
+  <button type="submit">Add Password</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Unlock PDF</h3><p>Remove the password from a PDF.</p>
+<form data-endpoint="/api/pdf-unlock" data-out="unlocked.pdf">
+  <label>Choose a locked PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>Password</label>
+  <input type="password" name="password" required>
+  <button type="submit">Unlock PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Sign PDF</h3><p>Put your signature photo on a PDF page.</p>
+<form data-endpoint="/api/pdf-sign" data-out="signed.pdf">
+  <label>Choose a PDF file</label>
+  <input type="file" name="file" accept=".pdf" required>
+  <label>Choose your signature photo</label>
+  <input type="file" name="signature" accept="image/*" required>
+  <div class="row"><div><label>Page number</label><input type="number" name="page" value="1" min="1"></div>
+  <div><label>Place</label><select name="position"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option><option value="center">Centre</option></select></div></div>
+  <button type="submit">Sign PDF</button><div class="result"></div>
+</form></div>
+
+</div>
+
+<h2>📝 Document Tools</h2>
+<div class="grid">
+
+<div class="card"><h3>Word to PDF</h3><p>Change a Word file (.doc, .docx) into PDF.</p>
+<form data-endpoint="/api/word-to-pdf" data-out="document.pdf">
+  <label>Choose a Word file</label>
+  <input type="file" name="file" accept=".doc,.docx" required>
+  <button type="submit">Make PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Excel to PDF</h3><p>Change an Excel file (.xls, .xlsx, .csv) into PDF.</p>
+<form data-endpoint="/api/excel-to-pdf" data-out="spreadsheet.pdf">
+  <label>Choose an Excel file</label>
+  <input type="file" name="file" accept=".xls,.xlsx,.csv,.ods" required>
+  <button type="submit">Make PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>PowerPoint to PDF</h3><p>Change a PowerPoint file (.ppt, .pptx) into PDF.</p>
+<form data-endpoint="/api/ppt-to-pdf" data-out="presentation.pdf">
+  <label>Choose a PowerPoint file</label>
+  <input type="file" name="file" accept=".ppt,.pptx,.odp" required>
+  <button type="submit">Make PDF</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Text to PDF</h3><p>Type text (or upload a .txt file) and make a PDF.</p>
+<form data-endpoint="/api/text-to-pdf" data-out="text.pdf">
+  <label>Title (optional)</label>
+  <input type="text" name="title" placeholder="My document">
+  <label>Your text</label>
+  <textarea name="text" placeholder="Type your text here..."></textarea>
+  <label>Or choose a .txt file</label>
+  <input type="file" name="file" accept=".txt">
+  <button type="submit">Make PDF</button><div class="result"></div>
+</form></div>
+
+{% if ocr_available %}
+<div class="card"><h3>Read Text from Photo (OCR)</h3><p>Read the words from a photo or scan.</p>
+<form data-endpoint="/api/ocr" data-out="ocr-text.txt">
+  <label>Choose a photo or scanned PDF</label>
+  <input type="file" name="file" accept="image/*,.pdf" required>
+  <label>Language</label>
+  <select name="lang"><option value="eng">English</option><option value="urd">Urdu</option><option value="eng+urd">English + Urdu</option></select>
+  <button type="submit">Read Text</button><div class="result"></div>
+</form></div>
+{% endif %}
+
+</div>
+
+<h2>🖼️ Photo Tools</h2>
+<div class="grid">
+
+<div class="card"><h3>Compress Photo</h3><p>Make a photo file smaller.</p>
+<form data-endpoint="/api/image-compress" data-out="compressed">
+  <label>Choose a photo</label>
+  <input type="file" name="file" accept="image/*" required>
+  <label>Quality (lower = smaller file)</label>
+  <input type="number" name="quality" value="70" min="5" max="95">
+  <button type="submit">Compress Photo</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Resize Photo</h3><p>Change the width or height of a photo.</p>
+<form data-endpoint="/api/image-resize" data-out="resized">
+  <label>Choose a photo</label>
+  <input type="file" name="file" accept="image/*" required>
+  <div class="row"><div><label>New width (px)</label><input type="number" name="width" placeholder="800"></div>
+  <div><label>New height (px)</label><input type="number" name="height" placeholder="600"></div></div>
+  <p style="font-size:12px">Leave one empty to keep the shape.</p>
+  <button type="submit">Resize Photo</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Change Photo Type</h3><p>Change JPG, PNG or WebP into another type.</p>
+<form data-endpoint="/api/image-convert" data-out="converted">
+  <label>Choose a photo</label>
+  <input type="file" name="file" accept="image/*" required>
+  <label>Change to</label>
+  <select name="format"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select>
+  <button type="submit">Change Type</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Crop Photo</h3><p>Cut a part out of a photo.</p>
+<form data-endpoint="/api/image-crop" data-out="cropped">
+  <label>Choose a photo</label>
+  <input type="file" name="file" accept="image/*" required>
+  <label><input type="checkbox" name="preset" value="center-square" style="width:auto"> Centre square crop</label>
+  <div class="row"><div><label>Left (px)</label><input type="number" name="left" value="0"></div>
+  <div><label>Top (px)</label><input type="number" name="top" value="0"></div></div>
+  <div class="row"><div><label>Width (px)</label><input type="number" name="width" placeholder="400"></div>
+  <div><label>Height (px)</label><input type="number" name="height" placeholder="300"></div></div>
+  <button type="submit">Crop Photo</button><div class="result"></div>
+</form></div>
+
+</div>
+
+<h2>🎬 Video &amp; Audio Tools</h2>
+<div class="grid">
+
+<div class="card"><h3>Compress Video</h3><p>Make a big video smaller (max 720p).</p>
+<form data-endpoint="/api/video-compress" data-out="compressed.mp4">
+  <label>Choose a video</label>
+  <input type="file" name="file" accept="video/*" required>
+  <button type="submit">Compress Video</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Convert Video to MP4</h3><p>Change any video (MOV, AVI, MKV...) into MP4.</p>
+<form data-endpoint="/api/video-convert" data-out="converted.mp4">
+  <label>Choose a video</label>
+  <input type="file" name="file" accept="video/*" required>
+  <button type="submit">Make MP4</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Trim Video</h3><p>Cut a video to the seconds you want.</p>
+<form data-endpoint="/api/video-trim" data-out="trimmed.mp4">
+  <label>Choose a video</label>
+  <input type="file" name="file" accept="video/*" required>
+  <div class="row"><div><label>Start (seconds)</label><input type="number" name="start" value="0" min="0" step="0.5"></div>
+  <div><label>End (seconds)</label><input type="number" name="end" placeholder="10" min="0" step="0.5"></div></div>
+  <button type="submit">Trim Video</button><div class="result"></div>
+</form></div>
+
+<div class="card"><h3>Video to MP3</h3><p>Take only the sound out of a video.</p>
+<form data-endpoint="/api/video-to-mp3" data-out="audio.mp3">
+  <label>Choose a video</label>
+  <input type="file" name="file" accept="video/*" required>
+  <button type="submit">Make MP3</button><div class="result"></div>
+</form></div>
+
+</div>
+
+<h2>🔳 QR Code</h2>
+<div class="grid">
+<div class="card"><h3>Make a QR Code</h3><p>Type a link or text and get a QR code photo.</p>
+<form data-endpoint="/api/qr" data-out="qr-code.png">
+  <label>Link or text</label>
+  <input type="text" name="text" placeholder="https://example.com" required>
+  <label>Size (pixels)</label>
+  <select name="size"><option value="256">256</option><option value="512" selected>512</option><option value="1024">1024</option></select>
+  <button type="submit">Make QR Code</button><div class="result"></div>
+</form></div>
+</div>
+
+</main>
+<footer>File Tools — free, private, no sign-up. Your files are deleted after 30 minutes.</footer>
+
+<script>
+function fmt(n){ if(n==null) return ""; n=+n;
+  if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(1)+" KB";
+  return (n/1048576).toFixed(2)+" MB"; }
+document.querySelectorAll("form[data-endpoint]").forEach(function(form){
+  form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var btn = form.querySelector("button");
+    var label = btn.textContent;
+    var res = form.querySelector(".result");
+    btn.disabled = true; btn.textContent = "Working... please wait";
+    res.innerHTML = "";
+    try {
+      var fd = new FormData(form);
+      var r = await fetch(form.dataset.endpoint, {method:"POST", body: fd});
+      if(!r.ok){
+        var j = await r.json().catch(function(){ return {error:"Something went wrong."}; });
+        res.innerHTML = '<span class="error">❌ ' + (j.error || "Something went wrong.") + '</span>';
+      } else {
+        var blob = await r.blob();
+        var url = URL.createObjectURL(blob);
+        var name = form.dataset.out;
+        var cd = r.headers.get("Content-Disposition") || "";
+        var m = cd.match(/filename="?([^"]+)"?/);
+        if(m) name = m[1];
+        var orig = r.headers.get("X-Orig-Size"), out = r.headers.get("X-Out-Size");
+        var info = "";
+        if(orig && out){ info = '<div class="ok">Before: ' + fmt(orig) + ' → After: ' + fmt(out) + '</div>'; }
+        res.innerHTML = info + '<a href="' + url + '" download="' + name + '">⬇ Download ' + name + '</a>';
+      }
+    } catch(e){
+      res.innerHTML = '<span class="error">❌ Could not connect. Is the app running?</span>';
+    }
+    btn.disabled = false; btn.textContent = label;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Python packages for File Tools. Install with:
+# pip install --user --break-system-packages -r requirements.txt
+flask
+gunicorn
+pypdf
+PyMuPDF
+pdf2docx
+qrcode
+Pillow
+python-docx
+openpyxl
+python-pptx
+reportlab
